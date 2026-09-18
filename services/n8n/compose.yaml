@@ -6,15 +6,15 @@ services:
     container_name: n8n-postgres
     restart: unless-stopped
     environment:
-      - POSTGRES_USER=n8n
-      - POSTGRES_PASSWORD=n8n
-      - POSTGRES_DB=n8n
+      - POSTGRES_USER=${N8N_DB_USER:-n8n}
+      - POSTGRES_PASSWORD=${N8N_DB_PASSWORD:-change-me}
+      - POSTGRES_DB=${N8N_DB_NAME:-n8n}
     volumes:
       - postgres-data:/var/lib/postgresql/data
     networks:
       - n8n_network
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U n8n"]
+      test: ["CMD-SHELL", "pg_isready -U ${N8N_DB_USER:-n8n}"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -50,9 +50,10 @@ services:
       - DB_TYPE=postgresdb
       - DB_POSTGRESDB_HOST=postgres
       - DB_POSTGRESDB_PORT=5432
-      - DB_POSTGRESDB_DATABASE=n8n
-      - DB_POSTGRESDB_USER=n8n
-      - DB_POSTGRESDB_PASSWORD=n8n
+      - DB_POSTGRESDB_DATABASE=${N8N_DB_NAME:-n8n}
+      - DB_POSTGRESDB_USER=${N8N_DB_USER:-n8n}
+      - DB_POSTGRESDB_PASSWORD=${N8N_DB_PASSWORD:-change-me}
+      - N8N_ENCRYPTION_KEY=${N8N_ENCRYPTION_KEY:-}
     networks:
       - n8n_network
     depends_on:

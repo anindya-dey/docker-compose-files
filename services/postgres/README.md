@@ -2,7 +2,15 @@
 
 PostgreSQL with pgAdmin web interface.
 
-**Version**: PostgreSQL 18.1 | pgAdmin4 9.2.1
+**Version**: PostgreSQL 18.1 | pgAdmin4 9.10
+
+## Setup
+
+```bash
+cp .env.example .env
+# Edit .env and set POSTGRES_USER, POSTGRES_PASSWORD, POSTGRES_DB,
+# PGADMIN_DEFAULT_EMAIL, and PGADMIN_DEFAULT_PASSWORD
+```
 
 ## Start
 
@@ -13,26 +21,36 @@ make up postgres
 ## Access
 
 - **Database**: `localhost:3190`
-- **pgAdmin**: http://localhost:15432
-- **Credentials**: See `.env` file
+- **pgAdmin**: http://localhost:3191
+- **Credentials**: See your `.env` file (copied from `.env.example`)
 
 ## Connect
 
 **CLI:**
+
 ```bash
-psql postgresql://postgres:password@localhost:5434/postgres
+docker exec -it postgres-server psql -U <POSTGRES_USER> -d <POSTGRES_DB>
+```
+
+Or from the host if you have `psql` installed:
+
+```bash
+psql postgresql://<POSTGRES_USER>:<POSTGRES_PASSWORD>@localhost:3190/<POSTGRES_DB>
 ```
 
 **pgAdmin:**
-1. Open http://localhost:15432
-2. Add server: Host `postgres`, Port `5432`
+
+1. Open http://localhost:3191 and log in with `PGADMIN_DEFAULT_EMAIL` / `PGADMIN_DEFAULT_PASSWORD`.
+2. Right-click Servers → Register → Server.
+3. General tab: give it a name.
+4. Connection tab: Host `postgres`, Port `5432`, Username and Password from your `.env`.
 
 ## Backup
 
 ```bash
-docker exec postgres-server pg_dump -U postgres postgres > backup.sql
+docker exec postgres-server pg_dump -U <POSTGRES_USER> <POSTGRES_DB> > backup.sql
 ```
 
 ## Environment Variables
 
-See `.env.example` for all configuration options.
+See `.env.example` for all configuration options with explanations.

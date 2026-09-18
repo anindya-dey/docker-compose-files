@@ -4,6 +4,13 @@ Document database.
 
 **Version**: MongoDB 8.0.17
 
+## Setup
+
+```bash
+cp .env.example .env
+# Edit .env and set MONGO_INITDB_ROOT_USERNAME and MONGO_INITDB_ROOT_PASSWORD
+```
+
 ## Start
 
 ```bash
@@ -13,14 +20,37 @@ make up mongodb
 ## Access
 
 - **Port**: `localhost:3120`
-- **Credentials**: See `.env` file
+- **Credentials**: See your `.env` file (copied from `.env.example`)
 
 ## Connect
 
-```bash
-# CLI
-mongosh -u admin -p password
+**CLI inside the container:**
 
-# Connection string
-mongodb://admin:password@localhost:3120
+```bash
+docker exec -it mongodb-server mongosh \
+  --username <MONGO_INITDB_ROOT_USERNAME> \
+  --password <MONGO_INITDB_ROOT_PASSWORD>
 ```
+
+**Connection string for applications:**
+
+```
+mongodb://<username>:<password>@localhost:3120
+```
+
+## Create an Application User
+
+Use the root account only for administration. Create a dedicated user for each application:
+
+```js
+use myapp
+db.createUser({
+  user: "myapp_user",
+  pwd: "strong-password",
+  roles: [{ role: "readWrite", db: "myapp" }]
+})
+```
+
+## Environment Variables
+
+See `.env.example` for all configuration options with explanations.

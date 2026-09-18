@@ -10,7 +10,8 @@ services:
     volumes:
       - mongo-data:/data/db
     env_file:
-      - .env
+      - path: .env
+        required: false
     networks:
       - mongodb_network
     healthcheck:
