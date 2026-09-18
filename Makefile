@@ -38,7 +38,7 @@ down:
 		exit 1; \
 	fi
 	@SERVICE_NAME=$(or $(SERVICE),$(filter-out $@,$(MAKECMDGOALS))); \
-	docker compose -f services/$$SERVICE_NAME/compose.yaml down -v
+	docker compose -f services/$$SERVICE_NAME/compose.yaml down
 
 restart:
 	@if [ -z "$(SERVICE)" ] && [ -z "$(filter-out $@,$(MAKECMDGOALS))" ]; then \
