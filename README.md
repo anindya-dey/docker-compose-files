@@ -67,26 +67,20 @@ make down SERVICE=postgres
 | `make ps SERVICE=name` | Show status |
 | `make clean SERVICE=name` | Remove volumes |
 
-## Elsewhere
-
-Some services originally explored here now live in other projects instead of duplicating infrastructure across repos:
-
-- **Gitea** and **Outline** moved to `raspberry-pi-5-setup` (`~/GitHub/raspberry-pi-5-setup`), which already runs Vaultwarden and Ollama for always-on personal use on a Raspberry Pi.
-
 ## Learning Roadmap
 
 This is a focused set of eight services, each covering a distinct fundamental:
 
 | Service | What it teaches |
 |---------|------------------|
-| PostgreSQL | Relational modeling, SQL, backups, and the database most other services depend on |
-| MongoDB | Document modeling and schema-less data |
-| Redis | Caching, pub/sub, and in-memory data structures |
-| Neo4j | Graph modeling and Cypher queries |
-| Kafka | Event streaming, partitions, consumer groups, and KRaft-mode clustering |
 | Airflow | DAG-based workflow orchestration and scheduling |
+| Kafka | Event streaming, partitions, consumer groups, and KRaft-mode clustering |
+| MongoDB | Document modeling and schema-less data |
 | n8n | Low-code workflow automation and API integrations |
+| Neo4j | Graph modeling and Cypher queries |
 | Ollama | Running local LLMs and building on top of them |
+| PostgreSQL | Relational modeling, SQL, backups, and the database most other services depend on |
+| Redis | Caching, pub/sub, and in-memory data structures |
 
 ### Suggested Learning Order
 
