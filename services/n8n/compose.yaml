@@ -2,7 +2,7 @@
 
 services:
   postgres:
-    image: postgres:18.1-alpine
+    image: postgres:19.0-alpine
     container_name: n8n-postgres
     restart: unless-stopped
     environment:
@@ -10,7 +10,7 @@ services:
       - POSTGRES_PASSWORD=${N8N_DB_PASSWORD:-change-me}
       - POSTGRES_DB=${N8N_DB_NAME:-n8n}
     volumes:
-      - postgres-data:/var/lib/postgresql/data
+      - postgres-data:/var/lib/postgresql
     networks:
       - n8n_network
     healthcheck:
@@ -33,7 +33,7 @@ services:
         max-file: "3"
 
   n8n:
-    image: n8nio/n8n:1.120.3
+    image: n8nio/n8n:3.7.8
     container_name: n8n
     restart: unless-stopped
     ports:
@@ -45,7 +45,7 @@ services:
       - N8N_PORT=5678
       - N8N_PROTOCOL=http
       - NODE_ENV=production
-      - WEBHOOK_URL=http://localhost:5678/
+      - WEBHOOK_URL=http://localhost:3150/
       - GENERIC_TIMEZONE=UTC
       - DB_TYPE=postgresdb
       - DB_POSTGRESDB_HOST=postgres

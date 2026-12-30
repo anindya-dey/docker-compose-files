@@ -2,7 +2,7 @@
 
 services:
   neo4j:
-    image: neo4j:2025.10-community
+    image: neo4j:2026.11.0-community
     container_name: neo4j
     restart: unless-stopped
     ports:

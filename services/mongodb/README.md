@@ -2,13 +2,15 @@
 
 Document database.
 
-**Version**: MongoDB 8.0.17
+**Version**: MongoDB 9.0.9
+
+For an existing database, back up and follow MongoDB's supported upgrade path before starting the newer major version; do not delete the volume to work around an upgrade error.
 
 ## Setup
 
 ```bash
-cp .env.example .env
-# Edit .env and set MONGO_INITDB_ROOT_USERNAME and MONGO_INITDB_ROOT_PASSWORD
+cp services/mongodb/.env.example services/mongodb/.env
+# Edit services/mongodb/.env and set MONGO_INITDB_ROOT_USERNAME and MONGO_INITDB_ROOT_PASSWORD
 ```
 
 ## Start

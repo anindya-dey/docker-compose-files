@@ -2,7 +2,7 @@
 
 services:
   postgres:
-    image: postgres:18
+    image: postgres:19.0
     container_name: superset-postgres
     restart: unless-stopped
     env_file:
@@ -35,7 +35,7 @@ services:
         max-file: "3"
 
   redis:
-    image: redis:latest
+    image: redis:8.12.2
     container_name: superset-redis
     restart: unless-stopped
     volumes:
@@ -62,7 +62,7 @@ services:
         max-file: "3"
 
   superset:
-    image: apache/superset:latest
+    image: apache/superset:6.1.0
     container_name: superset
     restart: unless-stopped
     ports:

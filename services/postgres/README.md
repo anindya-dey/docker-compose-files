@@ -2,13 +2,15 @@
 
 PostgreSQL with pgAdmin web interface.
 
-**Version**: PostgreSQL 18.1 | pgAdmin4 9.10
+**Versions**: PostgreSQL 19.0 | pgAdmin4 9.20.0
+
+If you already have PostgreSQL 18 data, back it up and migrate it before starting this version. A major image update does not upgrade an existing data volume.
 
 ## Setup
 
 ```bash
-cp .env.example .env
-# Edit .env and set POSTGRES_USER, POSTGRES_PASSWORD, POSTGRES_DB,
+cp services/postgres/.env.example services/postgres/.env
+# Edit services/postgres/.env and set POSTGRES_USER, POSTGRES_PASSWORD, POSTGRES_DB,
 # PGADMIN_DEFAULT_EMAIL, and PGADMIN_DEFAULT_PASSWORD
 ```
 

@@ -2,7 +2,18 @@
 
 Open source identity and access management with PostgreSQL backend.
 
-**Version**: Latest (Keycloak + PostgreSQL)
+**Versions**: Keycloak 26.8.4 | PostgreSQL 19.0
+
+## Setup
+
+```bash
+cd services/keycloak
+cp .env.example .env
+# Edit .env: set the PostgreSQL and Keycloak database credentials and bootstrap admin credentials.
+cd ../..
+```
+
+This stack uses Keycloak's `start-dev` mode and is for local learning only. Keep it off public networks. Existing PostgreSQL data from version 18 requires a backup and an explicit major-version migration before starting version 19.
 
 ## Start
 
@@ -13,14 +24,14 @@ make up keycloak
 ## Access
 
 - **Admin Console**: http://localhost:8080/admin
-- **Credentials**: admin / admin
+- **Credentials**: Use the bootstrap admin credentials configured in `.env`.
 
-⚠️ **Port Conflict**: Keycloak uses port 8080 (conflicts with Airflow, Jenkins, Kafka UI, Ollama WebUI)
+Keycloak uses host port 8080; ensure another application is not using it.
 
-## Setup
+## First-time setup
 
 1. Open http://localhost:8080/admin
-2. Login with admin/admin
+2. Log in with your configured bootstrap admin credentials
 3. Create a realm (e.g., "myrealm")
 4. Configure clients, users, and roles
 
@@ -34,57 +45,19 @@ make up keycloak
 - **Clients** → **Create Client**
 - Client ID: `my-app`
 - Client type: OpenID Connect
-- Valid redirect URIs: `http://localhost:3000/*`
+- Enable the standard authorization code flow and PKCE (S256) for a public client.
+- Set the exact callback URL of your application as a valid redirect URI, for example `http://localhost:3000/callback`.
 
 ### 3. Create a User
 - **Users** → **Create User**
 - Username: `testuser`
 - **Credentials** tab → Set password
 
-### 4. Get Access Token
+### 4. Connect an application
 
-```bash
-curl -X POST http://localhost:8080/realms/demo/protocol/openid-connect/token \
-  -d "client_id=my-app" \
-  -d "username=testuser" \
-  -d "password=password" \
-  -d "grant_type=password"
-```
+Use an established OpenID Connect library for your application's language and configure the issuer as `http://localhost:8080/realms/demo`, the client ID as `my-app`, and the same callback URL. Have the library perform the authorization code flow with PKCE. Verify sign-in and sign-out and reject requests without the required role. Do not send user passwords directly to the token endpoint.
 
-## Integration Example (Node.js)
-
-```javascript
-const Keycloak = require('keycloak-connect');
-const session = require('express-session');
-const express = require('express');
-
-const app = express();
-
-const memoryStore = new session.MemoryStore();
-app.use(session({
-  secret: 'secret',
-  resave: false,
-  saveUninitialized: true,
-  store: memoryStore
-}));
-
-const keycloak = new Keycloak({ store: memoryStore }, {
-  realm: 'demo',
-  'auth-server-url': 'http://localhost:8080',
-  'ssl-required': 'external',
-  resource: 'my-app',
-  'public-client': true
-});
-
-app.use(keycloak.middleware());
-
-// Protected route
-app.get('/protected', keycloak.protect(), (req, res) => {
-  res.send('Protected resource');
-});
-
-app.listen(3000);
-```
+The discovery document is at http://localhost:8080/realms/demo/.well-known/openid-configuration. See the [Keycloak OpenID Connect guide](https://www.keycloak.org/securing-apps/oidc-layers).
 
 ## Key Features
 
@@ -122,8 +95,8 @@ Edit realm → **Email** tab:
 
 ## Security Tips
 
-- Change default admin password immediately
-- Use HTTPS in production
+- Set unique bootstrap credentials before the first start
+- Keep the service on a trusted local network
 - Enable brute force detection
 - Configure appropriate session timeouts
 - Use dedicated realm (not master)

@@ -2,7 +2,7 @@
 
 services:
   postgres:
-    image: postgres:18.1
+    image: postgres:19.0
     container_name: postgres-server
     restart: unless-stopped
     ports:
@@ -35,7 +35,7 @@ services:
         max-file: "3"
 
   pgadmin:
-    image: dpage/pgadmin4:9.10
+    image: dpage/pgadmin4:9.20.0
     container_name: postgres-pgadmin
     restart: unless-stopped
     ports:

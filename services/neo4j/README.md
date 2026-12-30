@@ -2,13 +2,15 @@
 
 Graph database with Browser UI.
 
-**Version**: Neo4j 2025.10 Community Edition
+**Version**: Neo4j 2026.11.0 Community Edition
+
+Back up an existing database and check the supported Neo4j upgrade path before starting a newer version.
 
 ## Setup
 
 ```bash
-cp .env.example .env
-# Edit .env and set NEO4J_AUTH=neo4j/<your-password>
+cp services/neo4j/.env.example services/neo4j/.env
+# Edit services/neo4j/.env and set NEO4J_AUTH=neo4j/<your-password>
 ```
 
 ## Start

@@ -2,7 +2,7 @@
 
 services:
   timescaledb:
-    image: timescale/timescaledb:latest-pg18
+    image: timescale/timescaledb:2.32.3-pg18
     container_name: timescaledb
     restart: unless-stopped
     ports:
@@ -34,7 +34,7 @@ services:
         max-file: "3"
 
   pgadmin:
-    image: dpage/pgadmin4:latest
+    image: dpage/pgadmin4:9.20.0
     container_name: timescaledb-pgadmin
     restart: unless-stopped
     ports:

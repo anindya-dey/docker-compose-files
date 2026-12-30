@@ -2,7 +2,18 @@
 
 PostgreSQL with time-series optimizations and pgAdmin.
 
-**Version**: Latest (TimescaleDB on PostgreSQL 17 + pgAdmin)
+**Versions**: TimescaleDB 2.32.3 on PostgreSQL 18 | pgAdmin 9.20.0
+
+## Environment setup
+
+```bash
+cd services/timescaledb
+cp .env.example .env
+# Edit .env and set database and pgAdmin credentials.
+cd ../..
+```
+
+Back up existing data and check the TimescaleDB upgrade instructions before upgrading.
 
 ## Start
 
@@ -14,13 +25,13 @@ make up timescaledb
 
 - **Database**: `localhost:5433`
 - **pgAdmin**: http://localhost:5050
-- **Credentials**: timescale / timescale
+- **Credentials**: Use the values configured in `.env`.
 
 ## Setup
 
 ### Connect via CLI
 ```bash
-psql postgresql://timescale:timescale@localhost:5433/timescale
+psql postgresql://<user>:<password>@localhost:5433/<database>
 ```
 
 ### Connect via pgAdmin
@@ -29,8 +40,7 @@ psql postgresql://timescale:timescale@localhost:5433/timescale
    - Name: TimescaleDB
    - Host: `timescaledb`
    - Port: `5432`
-   - Username: `timescale`
-   - Password: `timescale`
+   - Username and password: use the values configured in `.env`
 
 ## Quick Start
 
@@ -180,8 +190,8 @@ approx_percentile(0.95, temperature)
 
 ```bash
 # Backup
-docker exec timescaledb pg_dump -U timescale timescale > backup.sql
+docker exec timescaledb pg_dump -U <user> <database> > backup.sql
 
 # Restore
-docker exec -i timescaledb psql -U timescale timescale < backup.sql
+docker exec -i timescaledb psql -U <user> <database> < backup.sql
 ```

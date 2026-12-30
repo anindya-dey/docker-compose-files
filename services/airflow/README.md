@@ -2,22 +2,25 @@
 
 Workflow orchestration platform with CeleryExecutor, PostgreSQL, and Redis.
 
-**Version**: Apache Airflow 3.1.3 (Python 3.13)
+**Version**: Apache Airflow 3.4.1 | PostgreSQL 19.0 | Redis 8.12.2
+
+Back up and migrate existing PostgreSQL 18 data before starting PostgreSQL 19. The bundled database uses fixed lab-only credentials; do not expose this stack publicly.
 
 ## Setup
 
 ```bash
-cp .env.example .env
-# Edit .env and set at minimum:
+cp services/airflow/.env.example services/airflow/.env
+# Edit services/airflow/.env and set at minimum:
 #   AIRFLOW_UID       (run: id -u)
 #   _AIRFLOW_WWW_USER_USERNAME
 #   _AIRFLOW_WWW_USER_PASSWORD
+#   AIRFLOW__CORE__FERNET_KEY (recommended if storing connections or secrets)
 ```
 
 On Linux, set `AIRFLOW_UID` to your real user ID so volume-mounted DAG files are owned by you:
 
 ```bash
-echo "AIRFLOW_UID=$(id -u)" >> .env
+echo "AIRFLOW_UID=$(id -u)" >> services/airflow/.env
 ```
 
 ## Start

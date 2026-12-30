@@ -2,7 +2,18 @@
 
 Modern data exploration and visualization platform.
 
-**Version**: Latest (Apache Superset + PostgreSQL + Redis)
+**Versions**: Apache Superset 6.1.0 | PostgreSQL 19.0 | Redis 8.12.2
+
+## Environment setup
+
+```bash
+cd services/superset
+cp .env.example .env
+# Edit .env and set the database, Superset secret, and administrator credentials.
+cd ../..
+```
+
+Back up existing data and migrate the PostgreSQL 18 database before starting version 19. Check Superset's upgrade instructions before upgrading the application.
 
 ## Start
 
@@ -13,12 +24,12 @@ make up superset
 ## Access
 
 - **Web UI**: http://localhost:8088
-- **Credentials**: admin / admin
+- **Credentials**: Use the administrator values configured in `.env`.
 
 ## Setup
 
 1. Open http://localhost:8088
-2. Login with admin/admin
+2. Log in with the configured administrator credentials
 3. Add database connections
 4. Start exploring and creating dashboards
 
@@ -26,17 +37,17 @@ make up superset
 
 ### PostgreSQL
 ```
-postgresql://user:password@host.docker.internal:5432/database
+postgresql://user:password@host.docker.internal:3190/database
 ```
 
 ### MongoDB (via MongoDB Connector)
 ```
-mongodb://user:password@host.docker.internal:27017/database
+mongodb://user:password@host.docker.internal:3120/database
 ```
 
 ### Redis (via Redis Connector)
 ```
-redis://host.docker.internal:6379/0
+redis://host.docker.internal:3220/0
 ```
 
 ## Create Your First Chart
@@ -66,7 +77,7 @@ redis://host.docker.internal:6379/0
 
 ## Tips
 
-- Use `host.docker.internal` to connect to databases on host
+- Use `host.docker.internal` to connect to host-published ports on Docker Desktop; Linux Docker Engine may require additional host-gateway configuration. Database connectors and drivers must be installed and supported by Superset; the example URLs alone do not install them.
 - Enable caching for better performance
 - Use Jinja templating in SQL for dynamic queries
 - Import/export dashboards as JSON

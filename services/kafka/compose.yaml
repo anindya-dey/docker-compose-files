@@ -1,8 +1,8 @@
-# Ports: 3080-3083 (Brokers: 3080-3082, UI: 3083)
+# Ports: 29092, 3081-3083 (Brokers: 29092, 3081-3082, UI: 3083)
 
 services:
   controller-1:
-    image: apache/kafka-native:4.1.1
+    image: apache/kafka-native:4.4.0
     container_name: kafka-controller-1
     restart: unless-stopped
     environment:
@@ -36,7 +36,7 @@ services:
         max-file: "3"
 
   controller-2:
-    image: apache/kafka-native:4.1.1
+    image: apache/kafka-native:4.4.0
     container_name: kafka-controller-2
     restart: unless-stopped
     environment:
@@ -70,7 +70,7 @@ services:
         max-file: "3"
 
   controller-3:
-    image: apache/kafka-native:4.1.1
+    image: apache/kafka-native:4.4.0
     container_name: kafka-controller-3
     restart: unless-stopped
     environment:
@@ -104,7 +104,7 @@ services:
         max-file: "3"
 
   broker-1:
-    image: apache/kafka-native:4.1.1
+    image: apache/kafka-native:4.4.0
     container_name: kafka-broker-1
     restart: unless-stopped
     ports:
@@ -144,7 +144,7 @@ services:
         condition: service_healthy
 
   broker-2:
-    image: apache/kafka-native:4.1.1
+    image: apache/kafka-native:4.4.0
     container_name: kafka-broker-2
     restart: unless-stopped
     ports:
@@ -189,7 +189,7 @@ services:
         condition: service_healthy
 
   broker-3:
-    image: apache/kafka-native:4.1.1
+    image: apache/kafka-native:4.4.0
     container_name: kafka-broker-3
     restart: unless-stopped
     ports:
@@ -241,12 +241,8 @@ services:
       - 3083:8080
     environment:
       DYNAMIC_CONFIG_ENABLED: "true"
-      KAFKA_CLUSTERS_0_NAME: cluster-1
-      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: broker-1:19092
-      KAFKA_CLUSTERS_1_NAME: cluster-2
-      KAFKA_CLUSTERS_1_BOOTSTRAPSERVERS: broker-2:19092
-      KAFKA_CLUSTERS_2_NAME: cluster-3
-      KAFKA_CLUSTERS_2_BOOTSTRAPSERVERS: broker-3:19092
+      KAFKA_CLUSTERS_0_NAME: local-cluster
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: broker-1:19092,broker-2:19092,broker-3:19092
     networks:
       - kafka_network
     healthcheck:

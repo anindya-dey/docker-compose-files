@@ -18,5 +18,5 @@ make up redis
 ## Commands
 
 ```bash
-docker exec -it redis redis-cli
+docker exec -it redis-stack redis-cli
 ```

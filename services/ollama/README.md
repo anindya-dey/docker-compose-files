@@ -2,7 +2,7 @@
 
 Local AI models with Open WebUI.
 
-**Version**: Ollama 0.12.3 | Open WebUI 0.6.27
+**Versions**: Ollama 0.40.26 | Open WebUI 0.14.3
 
 ## Start
 
